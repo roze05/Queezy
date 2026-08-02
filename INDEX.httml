@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queezy - Secure Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="alert-box" class="hidden"></div>
+        
+        <!-- Auth View -->
+        <div id="auth-view" class="view">
+            <div class="card">
+                <h1 id="auth-title">Welcome Back</h1>
+                <p id="auth-subtitle">Log in to your account</p>
+
+                <form id="auth-form">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" id="submit-btn" class="btn primary-btn">Log In</button>
+                </form>
+
+                <p class="toggle-text">
+                    <span id="toggle-prompt">Don't have an account?</span> 
+                    <a href="#" id="toggle-link">Register here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- 2FA Verify View -->
+        <div id="twofa-verify-view" class="view hidden">
+            <div class="card">
+                <h1>Two-Factor Auth</h1>
+                <p>Enter the code from your authenticator app.</p>
+                <form id="twofa-verify-form">
+                    <div class="input-group">
+                        <label for="twofa-token">6-digit Code</label>
+                        <input type="text" id="twofa-token" required maxlength="6" pattern="\d{6}">
+                    </div>
+                    <button type="submit" class="btn primary-btn">Verify</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view hidden">
+            <div class="card">
+                <h1>Dashboard</h1>
+                <p>Welcome, <span id="user-display"></span>!</p>
+                
+                <div class="dashboard-actions">
+                    <button id="setup-2fa-btn" class="btn secondary-btn">Setup 2FA</button>
+                    <button id="logout-btn" class="btn danger-btn">Log Out</button>
+                </div>
+
+                <div id="twofa-setup-container" class="hidden">
+                    <h3>Scan QR Code</h3>
+                    <img id="qr-code-img" src="" alt="QR Code">
+                    <p>Secret: <span id="secret-text"></span></p>
+                    <form id="twofa-enable-form">
+                        <div class="input-group">
+                            <label for="enable-twofa-token">Enter Code to Enable</label>
+                            <input type="text" id="enable-twofa-token" required maxlength="6" pattern="\d{6}">
+                        </div>
+                        <button type="submit" class="btn primary-btn">Enable 2FA</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
